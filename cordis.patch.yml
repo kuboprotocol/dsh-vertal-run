@@ -1,0 +1,23 @@
+- insert:
+    - id: vertal-run-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: vertalrun
+        command: npx
+        args:
+          - -y
+          - mcp-remote@0.1.38
+          - https://vertalrun.com/mcp
+          - --transport
+          - http-only
+        env: {}
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 10
+    - id: vertal-run-skills
+      name: dsh-vertal-run
